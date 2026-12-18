@@ -1,0 +1,8 @@
+{
+  "name": "AROMI DI LUSSO",
+  "description": "Catálogo virtual de alta perfumería alternativa en Soles (S/) con pasarela bancaria, seguimiento de envíos en tiempo real, chat en vivo y panel administrativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

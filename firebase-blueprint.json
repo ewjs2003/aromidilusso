@@ -1,0 +1,302 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Perfume o producto aromático administrable de AROMI DI LUSSO con variantes (Tamaño, Tipo), costos, precios de venta/promoción en Soles (S/), hasta 3 imágenes y control de visibilidad.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "inspiredBy": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "productType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "olfactiveFamily": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "costPen": { "type": "number" },
+        "pricePen": { "type": "number" },
+        "promoPricePen": { "type": "number" },
+        "originalPricePen": { "type": "number" },
+        "volumeMl": { "type": "number" },
+        "concentration": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "stock": { "type": "number" },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 180000 },
+        "images": { "type": "array" },
+        "variants": { "type": "array" },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "topNotes": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "heartNotes": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "baseNotes": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sku", "name", "inspiredBy", "category", "olfactiveFamily",
+        "pricePen", "volumeMl", "concentration", "stock", "imageUrl",
+        "description", "topNotes", "heartNotes", "baseNotes",
+        "featured", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "CatalogSettings": {
+      "title": "CatalogSettings",
+      "description": "Opciones administrables del catálogo: tamaños, tipos de variante, familias olfativas, categorías y tarifas de envío por Ciudad / Región.",
+      "type": "object",
+      "properties": {
+        "sizes": { "type": "array" },
+        "types": { "type": "array" },
+        "olfactiveFamilies": { "type": "array" },
+        "categories": { "type": "array" },
+        "shippingZones": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sizes", "types", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado del cliente con datos de envío, favoritos, preferencias push y configuración 2FA.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "shippingAddress": { "type": "string", "maxLength": 240 },
+        "district": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "favorites": { "type": "array" },
+        "pushPreferences": { "type": "array" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "twoFactorSecretHash": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "displayName", "email", "favorites", "pushPreferences",
+        "twoFactorEnabled", "role", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registro confiable de administradores con privilegios de gestión.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido del cliente con registro bancario, comprobante y seguimiento de envío en tiempo real.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "shippingAddress": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "items": { "type": "array" },
+        "subtotalPen": { "type": "number" },
+        "igvPen": { "type": "number" },
+        "shippingPen": { "type": "number" },
+        "totalPen": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Tarjeta Bancaria", "Yape / Plin", "Transferencia BCP/BBVA", "Pago en Efectivo"] },
+        "paymentBank": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "paymentLast4": { "type": "string", "maxLength": 16 },
+        "yapeOperationNumber": { "type": "string", "minLength": 1, "maxLength": 8, "pattern": "^[0-9]{1,8}$" },
+        "paymentSecurityCode": { "type": "string", "minLength": 1, "maxLength": 4, "pattern": "^[0-9]{1,4}$" },
+        "paymentReceiptImage": { "type": "string", "minLength": 11, "maxLength": 180000 },
+        "paymentReceiptName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "transactionRef": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceType": { "type": "string", "enum": ["Boleta", "Factura"] },
+        "invoiceNumber": { "type": "string", "minLength": 10, "maxLength": 20, "pattern": "^[BF]001-[0-9]{6}$" },
+        "invoiceDocNumber": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["confirmado", "preparando", "despachado", "en_ruta", "entregado", "cancelado"] },
+        "trackingCode": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currentLocation": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "estimatedDelivery": { "type": "string", "minLength": 4, "maxLength": 60 },
+        "trackingEvents": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber", "userId", "customerName", "customerEmail", "customerPhone",
+        "shippingAddress", "district", "city", "items", "subtotalPen", "igvPen",
+        "shippingPen", "totalPen", "paymentMethod", "paymentBank", "paymentLast4",
+        "transactionRef", "invoiceType", "invoiceDocNumber", "status",
+        "trackingCode", "currentLocation", "estimatedDelivery", "trackingEvents",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Hilo de soporte al cliente en tiempo real.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "userEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["abierto", "resuelto"] },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "unreadByAdmin": { "type": "number" },
+        "unreadByUser": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "userName", "userEmail", "status", "lastMessage",
+        "unreadByAdmin", "unreadByUser", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Mensaje individual dentro de un hilo de soporte en vivo.",
+      "type": "object",
+      "properties": {
+        "threadUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["customer", "support"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadUserId", "senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Oferta especial o notificación push personalizada por familia olfativa.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "targetFamily": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "discountCode": { "type": "string", "minLength": 3, "maxLength": 30, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "discountPercent": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "targetFamily", "discountCode", "discountPercent", "active", "createdAt"]
+    },
+    "BackupLog": {
+      "title": "BackupLog",
+      "description": "Registro de respaldos automatizados diarios y manuales del catálogo y pedidos.",
+      "type": "object",
+      "properties": {
+        "backupType": { "type": "string", "enum": ["automatico_diario", "manual"] },
+        "status": { "type": "string", "enum": ["completado"] },
+        "productsCount": { "type": "number" },
+        "ordersCount": { "type": "number" },
+        "usersCount": { "type": "number" },
+        "triggeredBy": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["backupType", "status", "productsCount", "ordersCount", "usersCount", "triggeredBy", "createdAt"]
+    },
+    "ComplaintCounter": {
+      "title": "ComplaintCounter",
+      "description": "Contador correlativo anual no sensible para asignar códigos AÑO-000001 del Libro de Reclamaciones.",
+      "type": "object",
+      "properties": {
+        "year": { "type": "number" },
+        "lastNumber": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["year", "lastNumber", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Hoja de Reclamación Virtual registrada conforme al Reglamento del Libro de Reclamaciones de Indecopi (Perú).",
+      "type": "object",
+      "properties": {
+        "complaintCode": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{6}$" },
+        "registeredDateIso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "deadlineDateIso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "consumerFullName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "consumerAddress": { "type": "string", "minLength": 5, "maxLength": 260 },
+        "docType": { "type": "string", "enum": ["DNI", "CE", "Pasaporte"] },
+        "docNumber": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "isMinor": { "type": "boolean" },
+        "guardianFullName": { "type": "string", "maxLength": 160 },
+        "guardianDocType": { "type": "string", "enum": ["DNI", "CE", "Pasaporte"] },
+        "guardianDocNumber": { "type": "string", "maxLength": 24 },
+        "guardianPhone": { "type": "string", "maxLength": 30 },
+        "guardianEmail": { "type": "string", "maxLength": 160 },
+        "assetType": { "type": "string", "enum": ["PRODUCTO", "SERVICIO"] },
+        "claimedAmountPen": { "type": "number" },
+        "assetDescription": { "type": "string", "minLength": 3, "maxLength": 600 },
+        "complaintKind": { "type": "string", "enum": ["RECLAMO", "QUEJA"] },
+        "detail": { "type": "string", "minLength": 10, "maxLength": 2500 },
+        "consumerRequest": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["PENDIENTE", "FINALIZAR Y RESOLVER", "ANULADO"] },
+        "adminResponse": { "type": "string", "maxLength": 3000 },
+        "respondedAt": { "type": "string", "maxLength": 64 },
+        "respondedBy": { "type": "string", "maxLength": 160 },
+        "responseSentAt": { "type": "string", "maxLength": 64 },
+        "responseEmailRef": { "type": "string", "maxLength": 120 },
+        "receiptEmailRef": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "complaintCode", "registeredDateIso", "deadlineDateIso",
+        "consumerFullName", "consumerAddress", "docType", "docNumber",
+        "phone", "email", "isMinor", "assetType", "assetDescription",
+        "complaintKind", "detail", "consumerRequest", "status",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catálogo de productos y variantes administrables AROMI DI LUSSO."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CatalogSettings" },
+      "description": "Opciones administrables de tamaños y tipos de variante del catálogo."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfiles privados de clientes, favoritos y configuración 2FA."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Lista de administradores autorizados."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos, transacciones bancarias y estado de envío en tiempo real."
+    },
+    "/chat_threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Hilos de soporte al cliente en vivo."
+    },
+    "/chat_threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Mensajes de soporte al cliente vinculados al hilo padre."
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Ofertas especiales y alertas push personalizadas."
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupLog" },
+      "description": "Historial de respaldos automatizados diarios."
+    },
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/ComplaintCounter" },
+      "description": "Contadores correlativos anuales para el Libro de Reclamaciones Virtual."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Hojas de Reclamación Virtual (Indecopi) con aislamiento estricto de PII para administradores."
+    }
+  }
+}
